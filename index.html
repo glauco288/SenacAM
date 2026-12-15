@@ -1,477 +1,1103 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Senac Universo | O futuro está em expansão</title>
-<meta name="description" content="Graduação tecnológica na Faculdade Senac Amazonas. Faça sua inscrição.">
-<meta name="theme-color" content="#05080F">
-<link rel="canonical" href="https://glauco288.github.io/SenacAM/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Senac Universo">
-<meta property="og:title" content="Senac Universo | O futuro está em expansão">
-<meta property="og:description" content="Graduação tecnológica na Faculdade Senac Amazonas. Faça sua inscrição.">
-<meta property="og:url" content="https://glauco288.github.io/SenacAM/">
-<meta property="og:image" content="https://glauco288.github.io/SenacAM/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo Senac Universo: O futuro está em expansão">
-<meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Senac Universo | O futuro está em expansão">
-<meta name="twitter:description" content="Graduação tecnológica na Faculdade Senac Amazonas. Faça sua inscrição.">
-<meta name="twitter:image" content="https://glauco288.github.io/SenacAM/og-image.png">
+<meta charset="utf-8">
+<title>Programação de cursos 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página de divulgação da programação de cursos do Senac Amazonas em 2027. Mostra qualificação, cursos técnicos e oficinas por área e por unidade, com preços à vista e parcelados, e contato pelo WhatsApp de atendimento. Visual azul, amarelo e rosa, com blocos de borda preta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Identidade: azul do PDF, rosa e amarelo como acentos, contornos pretos e blocos sobrepostos.
+     Tipografia: Anton para títulos em caixa alta, Poppins para o texto. */
   :root {
-    --bg: #05080F; --bg-2: #0A1224; --navy: #0B2F86; --blue: #3D7BFF;
-    --orange: #FF7A00; --gold: #FFB400; --text: #EAF0FF; --muted: #8D9BB8;
-    --glass: rgba(255,255,255,.04); --glass-border: rgba(120,160,255,.18);
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #0A6CF7;
+    --panel: #0A72FF;
+    --pink: #FF66C4;
+    --yellow: #FFCD02;
+    --ink: #111111;
+    --paper: #F8F8F8;
+    --fg: #FFFFFF;
+    --fg-muted: #D9E8FF;
+    --grid: rgba(255, 255, 255, .09);
+    color-scheme: light;
   }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
-  a { color: inherit; text-decoration: none; }
-  button, select { font: inherit; }
-  .wrap { width: min(1150px, 92%); margin: 0 auto; position: relative; z-index: 2; }
-  .display { font-family: "Orbitron", "Space Grotesk", sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0751B8; --panel: #0A5BD0; --grid: rgba(255, 255, 255, .06); --fg-muted: #BFD6FF;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0751B8; --panel: #0A5BD0; --grid: rgba(255, 255, 255, .06); --fg-muted: #BFD6FF;
+    color-scheme: dark;
+  }
 
-  #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .aurora { position: fixed; inset: -20%; z-index: 0; pointer-events: none; opacity: .45;
-    background: radial-gradient(40% 35% at 20% 20%, rgba(61,123,255,.3), transparent 70%), radial-gradient(35% 30% at 80% 30%, rgba(255,122,0,.2), transparent 70%);
-    animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: translate3d(3%, -4%, 0) rotate(4deg); } }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--fg);
+    font-family: Poppins, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 30; background: var(--ink);
+  }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+  .wrap {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: 56px; }
 
   /* Cabeçalho */
-  header { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5,8,15,.6); border-bottom: 1px solid var(--glass-border); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  header img { height: 46px; width: auto; }
-  nav { display: flex; align-items: center; gap: 24px; font-size: .92rem; font-weight: 500; }
-  nav a { opacity: .75; transition: opacity .2s, color .2s; }
-  nav a:hover { opacity: 1; color: var(--gold); }
-  .btn-neon { padding: 9px 18px; border-radius: 999px; background: var(--orange); color: #fff !important; font-weight: 700; opacity: 1 !important; box-shadow: 0 0 18px rgba(255,122,0,.55); }
+  .top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: var(--ink); color: #fff;
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding-block: 10px; }
+  .brand { display: inline-flex; }
+  .brand img { height: 46px; width: auto; }
+  nav.main { display: flex; gap: 22px; font-weight: 600; font-size: .92rem; }
+  nav.main a { text-decoration: none; opacity: .9; }
+  nav.main a:hover { color: var(--yellow); opacity: 1; }
 
-  /* Hero com texto digital */
-  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 0 90px; position: relative; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass); font-size: .85rem; color: var(--muted); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3DFFA0; box-shadow: 0 0 10px #3DFFA0; animation: pulse 1.6s infinite; }
-  @keyframes pulse { 50% { opacity: .3; } }
-  .digital { font-family: "Orbitron", sans-serif; font-weight: 900; text-transform: uppercase; line-height: .95; margin: 26px 0 0; position: relative; }
-  .digital .l1 { display: block; font-size: clamp(2.4rem, 8.5vw, 7rem); color: #fff; text-shadow: 0 0 6px rgba(120,170,255,.8), 0 0 28px rgba(61,123,255,.6); animation: flicker 5s infinite; }
-  .digital .l2 { display: block; font-size: clamp(1.8rem, 6vw, 4.6rem); margin-top: 14px; color: var(--gold); text-shadow: 0 0 10px rgba(255,180,0,.8), 0 0 36px rgba(255,122,0,.55); min-height: 1.1em; }
-  .digital .cursor { display: inline-block; width: .08em; height: .9em; background: var(--gold); margin-left: 6px; vertical-align: -.08em; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .55; } 98% { opacity: 1; } 99% { opacity: .7; } }
-  .digital::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px); mix-blend-mode: multiply; opacity: .5; }
-  .lead { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin: 30px auto 34px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-  .btn { padding: 15px 28px; border-radius: 14px; font-weight: 700; border: 1px solid transparent; transition: transform .2s, box-shadow .2s; display: inline-block; cursor: pointer; }
-  .btn:hover { transform: translateY(-3px); }
-  .btn-primary { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #0A0F1C; box-shadow: 0 10px 30px rgba(255,122,0,.35); }
-  .btn-glass { background: var(--glass); border-color: var(--glass-border); }
-  .btn-glass:hover { border-color: var(--blue); }
+  /* Botões e chips */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; font: inherit; font-weight: 700; text-decoration: none;
+    background: var(--yellow); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink);
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn.alt { background: var(--paper); }
+  .btn:disabled { opacity: .6; cursor: default; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+  .btn:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible,
+  .chip:focus-visible, .uni:focus-visible, nav.main a:focus-visible, .brand:focus-visible {
+    outline: 3px solid #fff; outline-offset: 3px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font: inherit; font-weight: 700; font-size: .88rem; padding: 8px 14px; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px;
+  }
+  .chip[aria-pressed="true"] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
 
-  .ticker { border-block: 1px solid var(--glass-border); background: rgba(10,18,36,.7); overflow: hidden; padding: 16px 0; position: relative; z-index: 2; }
-  .ticker-track { display: flex; gap: 48px; width: max-content; animation: ticker 28s linear infinite; font-family: "Orbitron", sans-serif; font-size: .9rem; color: var(--muted); white-space: nowrap; }
-  .ticker-track span::after { content: "✦"; margin-left: 48px; color: var(--orange); }
-  @keyframes ticker { to { transform: translateX(-50%); } }
+  /* Blocos */
+  .card {
+    position: relative; isolation: isolate;
+    background: var(--panel); color: var(--fg);
+    border: 3px solid var(--ink); border-radius: 22px;
+    padding: clamp(22px, 4vw, 44px);
+    box-shadow: 10px 10px 0 var(--yellow);
+  }
+  .kicker { margin: 0; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; color: var(--yellow); }
+  .hero h1 {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: .92; margin-top: 14px;
+    text-shadow: 4px 4px 0 var(--ink);
+  }
+  .ribbon {
+    display: inline-block; margin: 18px 0 0; padding: 6px 22px;
+    background: var(--yellow); color: var(--ink); font-weight: 800; font-size: clamp(1.3rem, 4vw, 2rem);
+    border: 3px solid var(--ink); border-radius: 14px; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--ink);
+  }
+  .lead { max-width: 60ch; color: var(--fg-muted); font-size: 1.08rem; margin: 22px 0 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-stats span {
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 12px;
+    padding: 8px 14px; font-weight: 700; font-size: .92rem;
+  }
 
-  /* Seções */
-  section { padding: 110px 0; position: relative; z-index: 2; }
-  .eyebrow { font-family: "Orbitron", sans-serif; font-size: .8rem; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; }
-  .title { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; margin: 12px 0 14px; line-height: 1.1; }
-  .sub { color: var(--muted); max-width: 620px; margin: 0; }
-  .head { margin-bottom: 56px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 40px; }
-  .stat { padding: 28px; border-radius: 20px; border: 1px solid var(--glass-border); background: var(--glass); text-align: center; }
-  .stat b { display: block; font-family: "Orbitron", sans-serif; font-size: 2.6rem; color: var(--gold); text-shadow: 0 0 20px rgba(255,180,0,.4); }
-  .stat span { color: var(--muted); font-size: .95rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-  .glass { position: relative; padding: 30px 26px; border-radius: 22px; border: 1px solid var(--glass-border); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.01)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform .35s ease, border-color .35s, box-shadow .35s; }
-  .glass:hover { transform: translateY(-6px); border-color: rgba(255,180,0,.5); box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 30px rgba(255,122,0,.15); }
-  .ico { font-size: 2rem; margin-bottom: 14px; display: inline-block; transition: transform .4s; }
-  .glass:hover .ico { transform: rotate(-12deg) scale(1.15); }
-  .glass h3 { font-size: 1.2rem; margin: 0 0 8px; font-weight: 700; }
-  .glass p { margin: 0; color: var(--muted); font-size: .96rem; }
-  .pill { display: inline-block; font-family: "Orbitron", sans-serif; font-size: .7rem; letter-spacing: 1.5px; padding: 5px 10px; border-radius: 6px; background: rgba(61,123,255,.15); color: #9CC0FF; margin-bottom: 14px; }
+  /* Bloco do topo com a grade da capa do PDF; o estudante fica em pé na base, entre setas brancas */
+  .hero-card {
+    overflow: hidden; min-height: 440px; display: flex; align-items: center;
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .hero-text { position: relative; max-width: 56%; }
+  .hero-art {
+    position: absolute; right: 3%; bottom: 0; width: 44%; max-width: 480px;
+    pointer-events: none;
+  }
+  .hero-art img {
+    position: relative; z-index: 2; display: block; width: 100%; height: auto;
+    animation: subir 1.2s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  @keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .hero-seta {
+    position: absolute; z-index: 1; background: var(--paper);
+    clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%);
+  }
+  .hero-seta.a { width: 92%; height: 38%; right: -12%; top: 6%; transform: rotate(-24deg); }
+  .hero-seta.b { width: 58%; height: 26%; left: -6%; top: 46%; transform: rotate(-10deg); }
+  @media (max-width: 760px) {
+    .hero-card { min-height: 0; display: block; padding-top: 0; }
+    .hero-art { position: relative; right: auto; bottom: auto; width: 74%; max-width: 300px; margin: 18px auto 0; }
+    .hero-art img {
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+              mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    }
+    .hero-seta.a { right: -4%; top: 14%; }
+    .hero-seta.b { left: -10%; top: 52%; }
+    .hero-text { max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-art img { animation: none; } }
 
-  /* Carrossel 3D de cursos */
-  .carousel { position: relative; height: 380px; perspective: 1200px; margin-top: 10px; }
-  .stage { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .slide { position: absolute; left: 50%; top: 50%; width: 270px; height: 300px; margin-left: -135px; margin-top: -150px; padding: 28px 24px; border-radius: 22px; border: 1px solid var(--glass-border); background: linear-gradient(160deg, rgba(20,34,70,.95), rgba(8,14,30,.95)); box-shadow: 0 20px 50px rgba(0,0,0,.45); display: flex; flex-direction: column; transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .8s; }
-  .slide h3 { font-size: 1.15rem; margin: 0 0 10px; font-weight: 700; }
-  .slide p { margin: 0; color: var(--muted); font-size: .92rem; }
-  .slide .meta { margin-top: auto; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--glass-border); padding-top: 12px; }
-  .slide.active { border-color: rgba(255,180,0,.6); box-shadow: 0 0 40px rgba(255,180,0,.2); }
-  .car-ctrl { display: flex; justify-content: center; gap: 14px; margin-top: 18px; }
-  .car-ctrl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); font-size: 1.4rem; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
-  .car-ctrl button:hover { border-color: var(--gold); box-shadow: 0 0 16px rgba(255,180,0,.4); }
+  .section-head { max-width: 760px; margin-bottom: 28px; }
+  .eyebrow { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--yellow); }
+  .section-head h2 {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1; margin-top: 8px;
+    text-shadow: 3px 3px 0 var(--ink);
+  }
+  .section-head p { margin: 12px 0 0; color: var(--fg-muted); }
 
-  /* Unidades */
-  .unit-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .unit-tab { padding: 12px 22px; border-radius: 14px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text); cursor: pointer; font-weight: 700; transition: all .2s; }
-  .unit-tab:hover { border-color: var(--blue); }
-  .unit-tab.on { border-color: var(--gold); background: rgba(255,180,0,.12); box-shadow: 0 0 18px rgba(255,180,0,.25); }
-  .unit-panel { padding: 34px; border-radius: 24px; border: 1px solid var(--glass-border); background: rgba(10,18,36,.7); backdrop-filter: blur(12px); min-height: 220px; }
-  .unit-panel h3 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 900; }
-  .unit-panel .count { color: var(--muted); margin: 0 0 22px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
-  .chip { padding: 12px 18px; border-radius: 12px; background: rgba(61,123,255,.12); border: 1px solid rgba(61,123,255,.35); font-weight: 500; }
-  .chip-empty { color: var(--muted); }
+  /* Letreiro cruzado entre o topo e a proposta: duas faixas diagonais em sentidos opostos */
+  .rib { position: absolute; left: -10%; right: -10%; top: 50%; padding: 18px 0; overflow: hidden; border-block: 3px solid #111; }
+  .rib.a { background: #FF66C4; color: #111; transform: translateY(-50%) rotate(-4deg); z-index: 2; }
+  .rib.b { background: #111; color: #FFCD02; transform: translateY(-50%) rotate(3deg); }
+  .rib .tr { display: flex; width: max-content; will-change: transform; }
+  .rib ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .rib li { display: flex; align-items: center; gap: 36px; padding-right: 36px; white-space: nowrap; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.3rem, 2.8vw, 2rem); line-height: 1; }
+  .rib li::after { content: "+"; font-family: Poppins, sans-serif; font-weight: 800; }
+  .rib.b li::after { color: #FF66C4; }
 
-  .mec-badge { display: flex; align-items: center; gap: 30px; padding: 36px 40px; border-radius: 26px; border: 1px solid rgba(255,180,0,.55); background: linear-gradient(135deg, rgba(255,180,0,.12), rgba(255,122,0,.06)); box-shadow: 0 0 50px rgba(255,180,0,.15); }
-  .mec-score { flex-shrink: 0; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; font-family: "Orbitron", sans-serif; font-size: 3.4rem; font-weight: 900; color: #0A0F1C; background: linear-gradient(135deg, var(--gold), var(--orange)); box-shadow: 0 0 40px rgba(255,180,0,.5); }
-  .mec-badge h3 { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin: 8px 0 10px; font-weight: 900; }
-  .mec-badge p { margin: 0; color: var(--muted); }
-  @media (max-width: 640px) { .mec-badge { flex-direction: column; text-align: center; padding: 28px 22px; } }
+  /* Números em rolagem lateral: o trilho anda para o lado e cada número entra na sua vez */
+  .hz { position: relative; height: 300vh; }
+  .hzs { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .hzt { display: flex; height: 100%; will-change: transform; }
+  .np { flex: none; width: 100%; height: 100%; display: flex; align-items: center; position: relative; overflow: hidden; }
+  .np .in { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .np.n1 { background: #0751B8; color: #fff; }
+  .np.n2 { background: #FF66C4; color: #111; }
+  .np.n3 { background: #FFCD02; color: #111; }
+  .np.n4 { background: #111; color: #fff; }
+  .np b { display: block; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: clamp(6rem, 22vw, 17rem); line-height: .85; transform: translateX(140px); opacity: .2; transition: none; }
+  .np h3 { margin-top: 26px; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.05; opacity: 0; transform: translateY(20px); transition: none; }
+  .np p { margin-top: 14px; max-width: 26em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); opacity: 0; transform: translateY(20px); transition: none; }
+  .np.on b { transform: none; opacity: 1; }
+  .np.on h3, .np.on p { opacity: 1; transform: none; }
+  .hzp { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(0,0,0,.25); z-index: 3; }
+  .hzp i { display: block; height: 100%; width: 0; background: #FFCD02; }
+
+  /* Por que estudar no Senac: a lista acende conforme a rolagem e o cartão mostra o número de cada motivo */
+  .why .hzs {
+    top: 96px; height: calc(100vh - 120px); height: calc(100svh - 120px); overflow: visible;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center;
+  }
+  .why-txt h2 {
+    margin-top: 8px; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1; text-shadow: 3px 3px 0 var(--ink);
+  }
+  .why-list { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .why-list > li {
+    padding: 14px 18px 14px 20px; background: var(--paper); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 16px; opacity: .6;
+    transition: opacity .3s, transform .3s, background .3s, box-shadow .3s;
+  }
+  .why-list > li.on { opacity: 1; background: var(--yellow); transform: translateX(12px); box-shadow: 6px 6px 0 var(--ink); }
+  .why-list h3 { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.05; }
+  .why-list p { margin: 6px 0 0; font-size: .95rem; line-height: 1.5; }
+  .why-card {
+    position: relative; height: min(58vh, 500px); overflow: hidden; background: var(--panel);
+    border: 3px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--yellow);
+  }
+  .why-card .hzt { height: 100%; }
+  .why-card .np .in { padding: 0 32px; }
+  .why-card .np b { font-size: clamp(5rem, 14vw, 9.5rem); }
+  .why-card .np span {
+    display: block; margin-top: 18px; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400;
+    text-transform: uppercase; font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.05;
+  }
+  @media (max-width: 860px) {
+    .why .hzs { grid-template-columns: minmax(0, 1fr); gap: 18px; top: 76px; height: calc(100vh - 100px); height: calc(100svh - 100px); align-content: start; }
+    .why-txt h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+    .why-list { display: grid; margin-top: 14px; gap: 0; }
+    .why-list > li { grid-area: 1 / 1; }
+    .why-list > li:not(.on) { opacity: 0; visibility: hidden; }
+    .why-list > li.on { transform: none; }
+    .why-card { height: 40vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .why .hzs { position: static; height: auto; }
+    .why-card { height: auto; overflow: visible; }
+    .why-list > li { opacity: 1; visibility: visible; transform: none; }
+    .why-list > li.on { background: var(--paper); transform: none; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hz, .hz.custos { height: auto; }
+    .hzs { position: static; height: auto; overflow: visible; }
+    .hzt { flex-direction: column; height: auto; transform: none !important; }
+    .np { width: 100%; height: auto; padding: 70px 0; }
+    .np b { transform: none; opacity: 1; }
+    .np h3, .np p { opacity: 1; transform: none; }
+    .hzp { display: none; }
+  }
+
+  /* Custos da unidade escolhida: cabeçalho e dinâmica de números presa na rolagem */
+  #custos:not(:empty) { margin-top: 28px; }
+  .custos-head { margin-bottom: 4px; }
+  .painel-k { margin: 0; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+  .custos-head h3 {
+    margin-top: 6px; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400;
+    text-transform: uppercase; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; text-shadow: 3px 3px 0 var(--ink);
+  }
+  .hz.custos { height: 240vh; }
+  .np:nth-child(even):not(.on) b { transform: translateX(-140px); }
+  .np b.val { font-size: clamp(3.6rem, 15vw, 11rem); }
+
+  /* Letreiro da faixa, passos da escolha, unidade marcada e contagem em destaque */
+  .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .letreiro { overflow: hidden; white-space: nowrap; min-width: 0; display: block; padding: 10px 0; contain: inline-size; }
+  .hero-grid > * { min-width: 0; }
+  .poster-faixa {
+    position: absolute; left: 0; right: 0; top: 93.3%; height: 0; z-index: 2; overflow: visible;
+  }
+  .poster .rib { padding: 7px 0; }
+  .poster .rib li { font-size: 1.3rem; }
+  .poster .rib.a { transform: translateY(-50%) rotate(-3deg); }
+  .poster .rib.b li { visibility: hidden; }
+  .poster .rib.b { transform: translateY(-50%) rotate(2deg); }
+  .letreiro-trilha { display: flex; width: max-content; animation: letreiro 16s linear infinite; }
+  .letreiro-trilha + .letreiro-trilha { margin-top: 6px; }
+  .letreiro-trilha.direita { animation-name: letreiro-dir; }
+  .letreiro-trilha.direita span { color: var(--pink); text-shadow: 3px 3px 0 var(--ink); }
+  .letreiro-trilha span {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.3rem, 3.6vw, 1.9rem); line-height: 1.1; color: var(--ink);
+    text-shadow: 3px 3px 0 var(--pink); padding-right: 40px;
+  }
+  @keyframes letreiro { to { transform: translateX(-50%); } }
+  @keyframes letreiro-dir { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .letreiro { text-align: center; }
+    .letreiro-trilha { animation: none; display: flex; justify-content: center; width: 100%; }
+    .letreiro-trilha span:not(:first-child) { display: none; }
+    .letreiro-trilha.direita { display: none; }
+    .letreiro-trilha span { padding-right: 0; }
+  }
+  .passo {
+    display: flex; align-items: center; gap: 12px; margin: 30px 0 16px;
+    font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.4rem, 3.6vw, 2rem); line-height: 1;
+  }
+  .passo .num {
+    flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--pink); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-size: 1.3rem;
+  }
+  .uni[aria-pressed="true"] { background: var(--yellow); box-shadow: 8px 8px 0 var(--ink); transform: translate(-2px, -2px); }
+  .barra { margin: 22px 0 4px; }
+  .count {
+    display: inline-block; margin: 0; padding: 10px 18px; background: var(--yellow); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink);
+    font-weight: 700; font-size: 1rem;
+  }
+  .count strong { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 1.6rem; line-height: 1; margin-right: 2px; }
+
+  /* Topo no formato do cartão da capa do PDF: grade azul, borda grossa, sombra amarela,
+     figura com setas brancas atrás e faixa com o título */
+  .hero { padding-block: 40px 60px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: center; }
+  .hero-copy { display: grid; gap: 18px; justify-items: start; }
+  .hero-copy .lead { margin: 0; max-width: 46ch; }
+  .poster {
+    position: relative; overflow: hidden; width: 100%;
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+    border: 4px solid var(--ink); border-radius: 22px; box-shadow: 12px 12px 0 var(--yellow);
+  }
+  .poster-foto { display: block; width: 100%; height: auto; }
+  .poster-faixa h1 {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2rem, 5.6vw, 3.1rem); line-height: .95; color: var(--ink);
+    text-shadow: 3px 3px 0 var(--pink); margin: 0;
+  }
+  .poster-rodape { padding: 22px 18px 26px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .poster-selo {
+    margin: 0; display: inline-block; padding: 8px 18px; background: var(--pink); color: var(--ink);
+    font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.25rem);
+    border: 3px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-2deg);
+  }
+  .poster-lista { margin: 0; color: #fff; font-weight: 700; font-size: .95rem; }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .poster { order: -1; max-width: 440px; margin: 0 auto; }
+  }
+
+  /* Diferenciais */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .stat {
+    background: var(--paper); color: var(--ink); text-align: center;
+    border: 3px solid var(--ink); border-radius: 18px; padding: 20px 14px; box-shadow: 6px 6px 0 var(--ink);
+  }
+  .stat b { display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 2.9rem; line-height: 1; }
+  .stat span { font-size: .92rem; font-weight: 600; }
+  .stat p { margin: 10px 0 0; font-size: .9rem; line-height: 1.45; color: var(--ink); opacity: .8; }
+  .mec {
+    display: flex; align-items: center; gap: 22px; margin-top: 22px; padding: 22px 24px;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink);
+  }
+  .mec .score {
+    flex-shrink: 0; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--pink); border: 3px solid var(--ink); font-family: Anton, Impact, sans-serif; font-size: 3rem; line-height: 1;
+  }
+  .mec h3 { font-size: 1.2rem; font-weight: 800; }
+  .mec p { margin: 4px 0 0; font-weight: 600; font-size: .95rem; }
+  @media (max-width: 560px) { .mec { flex-direction: column; text-align: center; } }
+
+  /* Filtros de cursos */
+  .filters { display: grid; gap: 18px; margin-bottom: 18px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+  .filter-row label { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; min-width: min(100%, 320px); flex: 1 1 260px; }
+  select, input {
+    font: inherit; color: var(--ink); background: var(--paper);
+    border: 3px solid var(--ink); border-radius: 12px; padding: 12px 14px; min-height: 48px; width: 100%;
+  }
+  .note { margin: 0; font-size: .9rem; color: var(--fg-muted); }
+
+  /* Lista de cursos: uma faixa por área, que abre ao toque; cada curso abre as turmas */
+  .areas { display: grid; gap: 16px; }
+  details.area {
+    padding: 0; border-radius: 18px; background: var(--panel); color: var(--fg);
+    border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  }
+  details.area > summary {
+    display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 14px 18px;
+    list-style: none; cursor: pointer;
+  }
+  details.area > summary::-webkit-details-marker { display: none; }
+  details.area > summary::after {
+    content: "+"; flex-shrink: 0; width: 36px; height: 36px; display: grid; place-items: center;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 50%;
+    font-family: Anton, Impact, sans-serif; font-size: 1.4rem; line-height: 1;
+  }
+  details.area[open] > summary::after { content: "–"; }
+  .aname {
+    flex: 1; min-width: 0; font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400;
+    text-transform: uppercase; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.1;
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .abadge {
+    flex-shrink: 0; background: var(--pink); color: var(--ink); border: 2px solid var(--ink);
+    border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: .85rem; white-space: nowrap;
+  }
+  .rows { list-style: none; margin: 0; padding: 0 14px 14px; display: grid; gap: 10px; }
+  .row details {
+    padding: 0; border-radius: 12px; background: var(--paper); color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+  .row summary {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    padding: 12px 14px; list-style: none; cursor: pointer;
+  }
+  .row summary::-webkit-details-marker { display: none; }
+  .rname { flex: 1 1 200px; min-width: 0; font-weight: 800; line-height: 1.3; }
+  .rname small { display: block; font-weight: 600; font-size: .82rem; opacity: .75; }
+  .rprice {
+    flex-shrink: 0; background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px;
+    padding: 2px 10px; font-weight: 800; font-size: .9rem; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .turmas { list-style: none; margin: 0; padding: 4px 14px 14px; display: grid; gap: 10px; font-size: .9rem; }
+  .turmas li { padding-left: 12px; border-left: 3px solid var(--pink); font-variant-numeric: tabular-nums; }
+  .turmas li.nota { border-left-color: var(--ink); font-style: italic; }
+  .empty { display: none; padding: 28px; text-align: center; font-weight: 700; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 16px; }
+
+  /* Unidades: botões pequenos, agrupados em Manaus e interior; a escolhida fica amarela */
+  .unidades { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grupo { flex: 0 0 100%; margin: 14px 0 0; font-weight: 800; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+  .grupo:first-child { margin-top: 0; }
+  .uni {
+    display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; font-size: .95rem; line-height: 1.2;
+    text-align: left; cursor: pointer; background: var(--pink); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 999px; padding: 8px 16px; box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .uni:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .uni small {
+    font-size: .74rem; font-weight: 800; white-space: nowrap;
+    background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 8px;
+  }
+  .uni[aria-pressed="true"] { background: var(--yellow); box-shadow: 6px 6px 0 var(--ink); transform: translate(-2px, -2px); }
 
   /* Passos */
-  .timeline { position: relative; display: grid; gap: 22px; grid-template-columns: repeat(4, 1fr); }
-  .timeline::before { content: ""; position: absolute; top: 28px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--blue), var(--orange), var(--gold)); opacity: .5; }
-  .step { position: relative; text-align: center; padding: 0 10px; }
-  .step .n { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-family: "Orbitron", sans-serif; font-weight: 700; background: var(--bg-2); border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(255,180,0,.4); color: var(--gold); }
-  .step h3 { font-size: 1.05rem; margin: 0 0 6px; }
-  .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .step { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 22px; box-shadow: 6px 6px 0 var(--ink); }
+  .step .n {
+    width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--yellow); border: 3px solid var(--ink); font-family: Anton, Impact, sans-serif; font-size: 1.5rem;
+  }
+  .step h3 { font-size: 1.08rem; font-weight: 800; margin-top: 14px; }
+  .step p { margin: 6px 0 0; font-size: .94rem; }
 
   /* Contato */
-  .contact-box { position: relative; border-radius: 30px; padding: clamp(28px, 5vw, 60px); border: 1px solid var(--glass-border); background: rgba(10,18,36,.7); backdrop-filter: blur(16px); }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-grid p { color: var(--fg-muted); }
   form { display: grid; gap: 14px; }
-  label { display: grid; gap: 6px; font-size: .88rem; color: var(--muted); font-weight: 500; }
-  input, select { font: inherit; color: var(--text); background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); padding: 13px 15px; border-radius: 12px; width: 100%; transition: border-color .2s, box-shadow .2s; }
-  select option { background: var(--bg-2); }
-  input:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,180,0,.15); }
-  select:disabled { opacity: .5; }
-  form button { font: inherit; font-weight: 700; padding: 15px; border: 0; border-radius: 14px; cursor: pointer; margin-top: 6px; background: linear-gradient(135deg, var(--orange), var(--gold)); color: #0A0F1C; transition: transform .2s, box-shadow .2s; }
-  form button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,122,0,.4); }
-  form button:disabled { opacity: .7; cursor: default; transform: none; }
-  .note { font-size: .78rem; color: var(--muted); margin: 0; text-align: center; }
+  form label { display: grid; gap: 6px; font-weight: 700; font-size: .9rem; }
+  form .btn { width: 100%; margin-top: 6px; }
+  .fine { margin: 0; font-size: .8rem; text-align: center; color: var(--fg-muted); }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 26px; } }
 
-  footer { border-top: 1px solid var(--glass-border); padding: 40px 0; color: var(--muted); font-size: .9rem; position: relative; z-index: 2; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
-  footer img { height: 56px; width: auto; }
-
-  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 900px) {
-    .contact-grid { grid-template-columns: 1fr; }
-    .timeline { grid-template-columns: 1fr 1fr; }
-    .timeline::before { display: none; }
-    nav a:not(.btn-neon) { display: none; }
-    .slide { width: 230px; margin-left: -115px; }
+  /* Botão de matrícula fixo: acompanha a rolagem da página inteira */
+  .zap-float {
+    position: fixed; z-index: 40;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    box-shadow: 6px 6px 0 var(--ink);
   }
-  @media (max-width: 520px) { .timeline { grid-template-columns: 1fr; } .unit-panel { padding: 22px; } }
+  @media (max-width: 480px) {
+    .zap-float { left: max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
+  }
+
+  /* Rodapé */
+  footer { background: var(--ink); color: #fff; border-top: 3px solid var(--ink); padding-bottom: 110px; }
+  footer .wrap { padding-block: 48px 28px; }
+  .rod-grid { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 36px 26px; align-items: start; }
+  .rod-marca img { display: block; height: 56px; width: auto; margin-bottom: 18px; }
+  .rod-marca p { margin: 0 0 6px; font-size: .95rem; }
+  .rod-marca strong { display: block; color: var(--yellow); font-size: 1.3rem; }
+  .redes { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; font-weight: 700; }
+  .rod-col h3 { margin: 0 0 12px; font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 1.25rem; letter-spacing: .02em; text-transform: uppercase; color: var(--yellow); }
+  .rod-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: .92rem; }
+  .rod-col a, .redes a { color: #fff; text-decoration: none; }
+  .rod-col a:hover, .redes a:hover { color: var(--yellow); text-decoration: underline; }
+  .rod-copy { margin: 40px 0 0; padding-top: 18px; border-top: 2px solid rgba(255,255,255,.25); font-size: .85rem; font-weight: 600; }
+  footer a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  @media (max-width: 1000px) { .rod-grid { grid-template-columns: repeat(2, 1fr); } .rod-marca { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .rod-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 760px) {
+    nav.main a:not(.keep) { display: none; }
+    .section-head h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+    .card { box-shadow: 6px 6px 0 var(--yellow); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
   }
 </style>
-</head>
-<body>
 
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"></div>
-
-<header>
+<header class="top">
   <div class="wrap">
-    <a href="#top" aria-label="Senac Universo"><img src="senac-universo-logo.png" alt="Senac Universo - O futuro está em expansão"></a>
-    <nav>
-      <a href="#diferenciais">Diferenciais</a>
+    <a class="brand" href="#inicio" aria-label="Senac Amazonas, início"><img src="selo80.png" alt="Senac Amazonas, 80 anos" height="46"></a>
+    <nav class="main" aria-label="Principal">
       <a href="#cursos">Cursos</a>
-      <a href="#como">Inscrição</a>
-      <a href="#contato" class="btn-neon">Inscreva-se</a>
+      <a href="#matricula">Matrícula</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <span class="tag"><span class="dot"></span> Inscrições abertas para o próximo semestre</span>
-      <h1 class="digital">
-        <span class="l1">Seu futuro</span>
-        <span class="l2"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></span>
-      </h1>
-      <p class="lead">Graduação tecnológica na Faculdade Senac Amazonas. Aprenda com quem trabalha na área e construa a carreira que você imagina.</p>
-      <div class="cta">
-        <a href="#contato" class="btn btn-primary">Quero me inscrever →</a>
-        <a href="#cursos" class="btn btn-glass">Explorar cursos</a>
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Programação 2027 · Senac Amazonas</p>
+        <h1>Seja um profissional do futuro.</h1>
+        <p class="lead">Cursos técnicos, qualificações e oficinas em 11 unidades do Amazonas. Escolha a área, veja as turmas e comece a aprender fazendo.</p>
+      </div>
+      <div class="poster">
+        <img class="poster-foto" src="capa_topo.jpg" width="790" height="762" alt="Estudante sorrindo, com um notebook e fazendo sinal de positivo">
+        <div class="poster-faixa">
+          <p class="visualmente-oculto">Programação de cursos 2027</p>
+          <div class="rib b" aria-hidden="true"><div class="tr" data-v="1"></div></div>
+          <div class="rib a" aria-hidden="true"><div class="tr" data-v="-1"></div></div>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Inteligência Artificial</span><span>Desenvolvimento de Sistemas</span><span>Gestão de RH</span><span>Design de Moda</span><span>Gastronomia</span><span>Podologia</span>
-      <span>Inteligência Artificial</span><span>Desenvolvimento de Sistemas</span><span>Gestão de RH</span><span>Design de Moda</span><span>Gastronomia</span><span>Podologia</span>
-    </div>
-  </div>
+  </section>
 
   <section id="diferenciais">
     <div class="wrap">
-      <div class="head reveal">
-        <div class="eyebrow">// Diferenciais</div>
-        <h2 class="title">Uma faculdade que acompanha a velocidade do futuro</h2>
-        <p class="sub">Formação prática, tecnológica e pensada para o mercado que está sendo construído agora.</p>
+      <div class="hz why" id="hz">
+        <div class="hzs">
+          <div class="why-txt">
+            <p class="eyebrow">Por que o Senac</p>
+            <h2>Por que estudar no Senac?</h2>
+            <ol class="why-list" data-hzlist>
+              <li class="on"><h3>Aula prática</h3><p>Você passa a maior parte do tempo fazendo, não só ouvindo. Ao final do curso, já sabe usar o que aprendeu.</p></li>
+              <li><h3>Empresas parceiras</h3><p>Você conhece quem atua na área enquanto estuda, com contato direto com o mercado de hoje.</p></li>
+              <li><h3>Laboratórios</h3><p>Espaço equipado para testar, criar e errar sem medo, com a turma e o professor.</p></li>
+              <li><h3>Unidades</h3><p>Na capital e no interior. Tem Senac perto de você, seja em Manaus ou na sua cidade.</p></li>
+            </ol>
+          </div>
+          <div class="why-card">
+            <div class="hzt" id="hzt">
+              <div class="np n1"><div class="in"><b class="cnt" data-to="90" data-suf="%">90%</b><span>das aulas são práticas</span></div></div>
+              <div class="np n2"><div class="in"><b class="cnt" data-to="50" data-suf="+">50+</b><span>empresas parceiras</span></div></div>
+              <div class="np n3"><div class="in"><b class="cnt" data-to="12" data-suf="">12</b><span>laboratórios e estúdios</span></div></div>
+              <div class="np n4"><div class="in"><b class="cnt" data-to="11" data-suf="">11</b><span>unidades no Amazonas</span></div></div>
+            </div>
+            <div class="hzp"><i></i></div>
+          </div>
+        </div>
       </div>
-      <div class="stats reveal">
-        <div class="stat"><b data-count="90">0</b><span>% de aulas práticas</span></div>
-        <div class="stat"><b data-count="50">0</b><span>+ empresas parceiras</span></div>
-        <div class="stat"><b data-count="12">0</b><span>laboratórios e estúdios</span></div>
-        <div class="stat"><b data-count="4">0</b><span>unidades no Amazonas</span></div>
-      </div>
-      <div class="mec-badge reveal"><div class="mec-score">5</div><div><div class="eyebrow">// Reconhecimento</div><h3>Análise e Desenvolvimento de Sistemas é nota 5 no MEC</h3><p>Qualidade reconhecida pelo Ministério da Educação para quem quer se formar em tecnologia com excelência comprovada.</p></div></div>
     </div>
   </section>
 
   <section id="cursos">
     <div class="wrap">
-      <div class="head reveal">
-        <div class="eyebrow">// Cursos</div>
-        <h2 class="title">Escolha o seu módulo de futuro</h2>
-        <p class="sub">Graduações tecnológicas da Faculdade Senac Amazonas.</p>
+      <div class="section-head">
+        <p class="eyebrow">Cursos 2027</p>
+        <h2>Encontre o seu curso</h2>
+        <p>Escolha a unidade e veja quanto custa ali. Depois abra a área do curso que você quer.</p>
       </div>
-      <div class="carousel reveal" id="carousel">
-        <div class="stage" id="stage"></div>
-      </div>
-      <div class="car-ctrl">
-        <button id="prev" aria-label="Curso anterior">‹</button>
-        <button id="next" aria-label="Próximo curso">›</button>
-      </div>
+      <p class="passo"><span class="num">1</span>Escolha sua unidade</p>
+      <div class="unidades" id="unidadesGrid"></div>
+    </div>
+
+    <div id="custos"></div>
+
+    <div class="wrap">
+      <p class="passo"><span class="num">2</span>Escolha a área</p>
+      <div class="areas" id="grade"></div>
+      <p class="empty" id="vazio">Nenhum curso nesse filtro. Tente outra unidade.</p>
+      <p class="note" style="margin-top:22px">Consulte pré-requisitos com a unidade. Preços à vista; quando há parcelamento, o valor mensal aparece no cartão.</p>
     </div>
   </section>
 
-  <section id="como">
+  <section id="matricula">
     <div class="wrap">
-      <div class="head reveal">
-        <div class="eyebrow">// Inscrição</div>
-        <h2 class="title">Quatro passos até a sua matrícula</h2>
-      </div>
-      <div class="timeline">
-        <div class="step reveal"><div class="n">01</div><h3>Escolha a unidade</h3><p>Veja quais cursos cada unidade oferece.</p></div>
-        <div class="step reveal"><div class="n">02</div><h3>Preencha o formulário</h3><p>Leva menos de um minuto, sem documentos agora.</p></div>
-        <div class="step reveal"><div class="n">03</div><h3>Converse com um consultor</h3><p>Tire dúvidas sobre valores, bolsas e calendário.</p></div>
-        <div class="step reveal"><div class="n">04</div><h3>Faça a matrícula</h3><p>Garanta sua vaga e comece a construir o futuro.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato">
-    <div class="wrap">
-      <div class="contact-box reveal">
-        <div class="contact-grid">
-          <div>
-            <div class="eyebrow">// Comece agora</div>
-            <h2 class="title" style="font-size: clamp(1.8rem,3.5vw,2.6rem)">O futuro não espera. Entre na expansão.</h2>
-            <p class="sub">Deixe seus dados e nossa equipe retorna com as informações do curso escolhido.</p>
-          </div>
-          <form id="lead">
-            <label>Nome completo
-              <input type="text" name="nome" placeholder="Seu nome" required>
-            </label>
-            <label>E-mail
-              <input type="email" name="email" placeholder="voce@email.com" required>
-            </label>
-            <label>WhatsApp
-              <input type="tel" name="telefone" placeholder="(00) 00000-0000">
-            </label>
-            <label>Unidade
-              <select name="unidade" id="selUnidade" required></select>
-            </label>
-            <label>Curso de interesse
-              <select name="curso" id="selCurso" required disabled>
-                <option value="">Selecione uma unidade primeiro</option>
-              </select>
-            </label>
-            <button type="submit">Quero receber contato</button>
-            <p class="note">Seus dados são usados apenas para o contato sobre a graduação.</p>
-          </form>
+      <div class="card">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Matrícula</p>
+          <h2>Quer fazer sua matrícula?</h2>
+          <p>Achou a turma certa? Fale com a equipe pelo WhatsApp e tire suas dúvidas antes de se matricular.</p>
+        </div>
+        <div class="cta" style="margin-top:24px">
+          <a class="btn" id="zapCta" href="#matricula" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Matricule-se pelo WhatsApp</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
+<a class="btn zap-float" id="zap" href="#matricula" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Matricule-se pelo WhatsApp</a>
+
 <footer>
   <div class="wrap">
-    <img src="senac-universo-logo.png" alt="Senac Universo">
-    <div>© 2026 Faculdade Senac Amazonas · O futuro está em expansão</div>
+    <div class="rod-grid">
+      <div class="rod-marca">
+        <img src="selo80.png" alt="Senac Amazonas, 80 anos" height="56">
+        <p>Atendimento</p>
+        <strong>0800 092 8888</strong>
+        <p>atendimento.publico@am.senac.br</p>
+        <div class="redes">
+          <a href="https://www.instagram.com/senac_amazonas/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/Senac.amazonas" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/channel/UCRgTZOgJmB49XMplhCSVU0Q" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://br.linkedin.com/company/senacam" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="rod-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="https://am.senac.br/institucional/sobre/" target="_blank" rel="noopener">Sobre o Senac</a></li>
+          <li><a href="https://am.senac.br/institucional/documentos-educacionais/" target="_blank" rel="noopener">Documentos educacionais</a></li>
+          <li><a href="https://am.senac.br/institucional/unidades/" target="_blank" rel="noopener">Unidades educacionais</a></li>
+          <li><a href="http://www.modelopedagogico.senac.br/" target="_blank" rel="noopener">Modelo pedagógico</a></li>
+          <li><a href="https://am.senac.br/institucional/validacao-de-certificado/" target="_blank" rel="noopener">Validação de certificado</a></li>
+          <li><a href="https://am.senac.br/licitacoes/" target="_blank" rel="noopener">Licitação</a></li>
+          <li><a href="https://am.senac.br/institucional/trabalhe-conosco/" target="_blank" rel="noopener">Trabalhe conosco</a></li>
+          <li><a href="https://am.senac.br/institucional/integridade/" target="_blank" rel="noopener">Programa de integridade</a></li>
+          <li><a href="https://transparencia.senac.br/#/home" target="_blank" rel="noopener">Transparência da gestão</a></li>
+          <li><a href="https://am.senac.br/institucional/lgpd/" target="_blank" rel="noopener">LGPD</a></li>
+          <li><a href="https://am.senac.br/institucional/noticias/" target="_blank" rel="noopener">Notícias</a></li>
+        </ul>
+      </div>
+      <div class="rod-col">
+        <h3>Para você</h3>
+        <ul>
+          <li><a href="https://am.senac.br/programa-senac-de-gratuidade/" target="_blank" rel="noopener">Programa Senac de Gratuidade</a></li>
+          <li><a href="https://am.senac.br/para-voce/cursos-livres/" target="_blank" rel="noopener">Cursos livres (FIC)</a></li>
+          <li><a href="https://am.senac.br/para-voce/cursos-tecnicos/" target="_blank" rel="noopener">Cursos técnicos</a></li>
+          <li><a href="https://www.ead.senac.br/" target="_blank" rel="noopener">Educação a distância (EAD)</a></li>
+          <li><a href="https://am.senac.br/para-voce/escola-interativa/" target="_blank" rel="noopener">Escola interativa</a></li>
+          <li><a href="https://am.senac.br/para-voce/restaurante-senac/" target="_blank" rel="noopener">Restaurante escola Senac</a></li>
+          <li><a href="https://am.senac.br/para-voce/biblioteca/" target="_blank" rel="noopener">Biblioteca</a></li>
+        </ul>
+      </div>
+      <div class="rod-col">
+        <h3>Para empresas</h3>
+        <ul>
+          <li><a href="https://am.senac.br/para-empresas/atendimento-corporativo/" target="_blank" rel="noopener">Atendimento corporativo</a></li>
+          <li><a href="https://am.senac.br/para-empresas/senac-comercio/" target="_blank" rel="noopener">Programa Comércio</a></li>
+          <li><a href="https://am.senac.br/para-empresas/programa-de-seguranca-alimentar/" target="_blank" rel="noopener">Segurança alimentar</a></li>
+          <li><a href="https://am.senac.br/para-empresas/programa-jovem-aprendiz/" target="_blank" rel="noopener">Jovem Aprendiz</a></li>
+          <li><a href="http://www.fecomercio-am.org.br/" target="_blank" rel="noopener">Fecomércio Amazonas</a></li>
+          <li><a href="https://www.dn.senac.br/educacao-profissional/senac-empresas/" target="_blank" rel="noopener">Senac Empresas</a></li>
+        </ul>
+      </div>
+      <div class="rod-col">
+        <h3>Contatos</h3>
+        <ul>
+          <li><a href="https://am.senac.br/ouvidoria/" target="_blank" rel="noopener">Canal ético (ouvidoria)</a></li>
+          <li><a href="https://am.senac.br/contato/" target="_blank" rel="noopener">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rod-copy">Senac Amazonas © 2026 - Todos os direitos reservados</p>
   </div>
 </footer>
 
 <script>
-  // Dados: cursos e relação unidade × curso (null = ainda a confirmar)
-  const CURSOS = [
-    { nome: "Análise e Desenvolvimento de Sistemas", cat: "TECNOLOGIA", desc: "Programação, banco de dados e criação de aplicações para empresas." },
-    { nome: "Inteligência Artificial", cat: "TECNOLOGIA", desc: "Modelos de IA, dados e automação aplicados a negócios e processos reais." },
-    { nome: "Design de Moda", cat: "DESIGN", desc: "Criação de coleções, tendências e produção de moda com foco em criatividade e negócios." },
-    { nome: "Gastronomia", cat: "GASTRONOMIA", desc: "Técnicas de cozinha e gestão de negócios gastronômicos." },
-    { nome: "Gestão de Recursos Humanos", cat: "GESTÃO", desc: "Recrutamento, desenvolvimento de pessoas e processos de RH." },
-    { nome: "Estética e Cosmética", cat: "BEM-ESTAR", desc: "Procedimentos estéticos, cosméticos e atendimento ao cliente." },
-    { nome: "Podologia", cat: "SAÚDE", desc: "Cuidados com os pés, avaliação e tratamentos podológicos." }
+  // Dados da programação: [área, curso, índice da unidade, preço à vista, parcelas, valor da parcela, período, horário, horário flexível]
+  const UNITS = [
+    { n: "Saldanha Marinho", c: "Manaus" },
+    { n: "Chapada", c: "Manaus" },
+    { n: "Cidade Nova", c: "Manaus" },
+    { n: "Centro de Turismo e Hospitalidade", c: "Manaus" },
+    { n: "Bistrô Senac Teatro", c: "Manaus" },
+    { n: "Borba", c: "Borba" },
+    { n: "Coari", c: "Coari" },
+    { n: "Itacoatiara", c: "Itacoatiara" },
+    { n: "Manacapuru", c: "Manacapuru" },
+    { n: "Parintins", c: "Parintins" },
+    { n: "Tefé", c: "Tefé" }
   ];
-  const UNIDADES = {
-    "Manaus": ["Podologia – Matutino", "Podologia – Noturno", "Estética e Cosmética – Matutino", "Estética e Cosmética – Noturno", "Gastronomia – Noturno", "Design de Moda – Matutino", "Gestão da Tecnologia da Informação (Infraestrutura e Inovação) – Matutino", "Gestão da Tecnologia da Informação (Infraestrutura e Inovação) – Noturno", "Gestão de Negócios com Inteligência Artificial – Noturno", "Gestão Portuária – Noturno", "Análise e Desenvolvimento de Sistemas – Matutino", "Análise e Desenvolvimento de Sistemas – Noturno", "Inteligência Artificial – Matutino", "Inteligência Artificial – Noturno"],
-    "Parintins": ["Gestão da Tecnologia da Informação (Infraestrutura e Inovação) – Noturno", "Processos Gerenciais – Noturno", "Análise e Desenvolvimento de Sistemas – Noturno", "Estética e Cosmética – Noturno", "Mídias Sociais Digitais – Noturno"],
-    "Maués": ["Processos Gerenciais – Noturno", "Análise e Desenvolvimento de Sistemas – Noturno"],
-    "Itacoatiara": ["Análise e Desenvolvimento de Sistemas – Matutino", "Análise e Desenvolvimento de Sistemas – Noturno", "Processos Gerenciais – Noturno", "Gestão Portuária – Noturno", "Estética e Cosmética – Noturno", "Logística – Noturno"],
-    "Itacoatiara – Graduação EAD": ["Graduação EAD"],
-    "Parintins – Graduação EAD": ["Graduação EAD"],
-    "Tefé": ["Graduação EAD"],
-    "Coari": ["Graduação EAD"],
-    "Manacapuru": ["Graduação EAD"]
-  };
+  const ROWS = [
+    ["Beleza","Barbeiro",0,990,5,198,"01/03 a 05/05","13h–17h",1],
+    ["Beleza","Cabeleireiro",0,1700,10,170,"01/03 a 08/06","08h–12h · 18h–22h",1],
+    ["Beleza","Depilador",0,1100,5,220,"01/03 a 28/04","08h–12h · 13h–17h",1],
+    ["Beleza","Manicure e Pedicure",0,676,4,169,"01/03 a 28/04","08h–12h · 13h–17h",1],
+    ["Beleza","Maquiador",0,995,5,199,"01/03 a 28/04","13h–17h",1],
+    ["Beleza","Maquiagem Básica",0,345,3,115,"01/03 a 12/03","18h–22h",0],
+    ["Beleza","Modelagem e Henna para sobrancelha",0,255,3,85,"06/03 a 22/05","08h–12h",0],
+    ["Beleza","Técnicas de Escova para Iniciantes (sábados)",0,255,3,85,"06/03 a 22/05","08h–12h",0],
+    ["Beleza","Maquiador",0,995,5,199,"22/03 a 19/05","18h–22h",1],
+    ["Beleza","Unhas de Gel",0,225,3,75,"22/03 a 31/03","18h30–21h30",0],
+    ["Moda","Costureiro",0,995,5,199,"01/03 a 17/05","08h–12h · 13h–17h · 18h–22h",1],
+    ["Moda","Ajustes e Reformas do Vestuário (sábados)",0,285,3,95,"13/03 a 29/05","08h–12h",0],
+    ["Idiomas","Inglês Básico (seg, qua e sex)",0,700,4,175,"01/03 a 07/06","08h–12h · 13h–17h",0],
+    ["Idiomas","Inglês Básico (ter e qui)",0,700,4,175,"02/03 a 15/07","08h–12h · 13h–17h",0],
+    ["Idiomas","Inglês Básico (sábados)",0,700,4,175,"06/03 a 04/12","08h–12h",0],
+    ["Idiomas","Inglês Intermediário (sábados)",0,756,4,189,"06/03 a 04/12","08h–12h",0],
+    ["Gestão","Excelência no Atendimento ao Cliente",0,138,2,69,"15/03 a 19/03","18h30–21h30",0],
+    ["Tecnologia","Informática Básica",0,456,4,114,"22/02 a 30/03","vários turnos",0],
+    ["Tecnologia","Business Intelligence com Power BI",0,297,3,99,"01/03 a 12/03","08h–12h",0],
+    ["Tecnologia","Informática Básica (sábado)",0,456,4,114,"06/03 a 31/07","08h–12h",0],
+    ["Tecnologia","Design Gráfico com Canva: do básico ao avançado",0,178,2,89,"08/03 a 19/03","13h–16h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",0,345,3,115,"05/04 a 04/05","vários turnos",0],
+    ["Saúde","Massagista",0,1125,5,225,"01/03 a 09/06","18h–22h",0],
+    ["Saúde","Técnico em Podologia",0,5382,18,299,"26/04 a 01/09","13h–17h",0],
 
-  // Fundo de partículas
-  (function () {
-    const c = document.getElementById('stars');
-    if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = c.getContext('2d');
-    let w, h, pts = [];
-    function resize() {
-      w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio;
-      const n = Math.min(90, Math.floor(innerWidth / 16));
-      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - .5) * .35 * devicePixelRatio, vy: (Math.random() - .5) * .35 * devicePixelRatio,
-        c: Math.random() < .2 ? '255,180,0' : '120,170,255' }));
-    }
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      const maxD = 150 * devicePixelRatio;
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.c},.8)`; ctx.fill();
-      }
-      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-        const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < maxD) {
-          ctx.strokeStyle = `rgba(120,170,255,${(1 - d / maxD) * .18})`;
-          ctx.lineWidth = devicePixelRatio;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    resize(); frame(); addEventListener('resize', resize);
-  })();
+    ["Tecnologia","Assistente de Tecnologias da Informação",1,990,5,198,"25/01 a 08/04","13h–17h",0],
+    ["Tecnologia","Business Intelligence com Power BI",1,297,3,99,"25/01 a 05/02","08h–12h",0],
+    ["Tecnologia","Design Gráfico com Canva: do básico ao avançado",1,178,2,89,"25/01 a 03/02","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Adobe InDesign",1,70,0,0,"25/01 a 30/06","seg–sáb · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Corel Draw",1,70,0,0,"25/01 a 30/06","seg–sáb · 08h–12h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",1,70,0,0,"25/01 a 30/06","seg–sáb · 08h–12h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",1,70,0,0,"25/01 a 30/06","seg–sáb · 08h–12h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",1,70,0,0,"25/01 a 30/06","seg–sáb · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Photoshop",1,70,0,0,"25/01 a 30/06","seg–sáb · 08h–12h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",1,70,0,0,"25/01 a 30/06","seg–sáb · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",1,70,0,0,"25/01 a 30/06","seg–sáb · 08h–12h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",1,70,0,0,"25/01 a 30/06","seg–sáb · 13h–17h",0],
+    ["Tecnologia","HTML e CSS: criação de websites",1,207,3,69,"25/01 a 04/02","08h–12h",0],
+    ["Tecnologia","Lógica de Programação (flex)",1,315,3,105,"25/01 a 17/02","13h–17h",1],
+    ["Tecnologia","Recursos Avançados de Word e Excel",1,345,3,115,"25/01 a 17/02","08h–12h · 13h–17h",0],
+    ["Tecnologia","Técnico em Informática",1,5382,18,299,"25/01 a 14/06","08h–12h · 13h–17h · 18h–22h",0],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"30/01 a 20/03","08h–12h (sábados)",0],
+    ["Tecnologia","Design Gráfico com Canva: do básico ao avançado",1,178,2,89,"30/01 a 20/03","08h–12h (sábados)",0],
+    ["Tecnologia","Business Intelligence com Power BI",1,297,3,99,"30/01 a 10/04","08h–12h (sábados)",0],
+    ["Tecnologia","Inteligência Artificial: conceitos e práticas",1,198,2,99,"30/01 a 06/03","08h–12h (sábados)",0],
+    ["Tecnologia","Programação em Java",1,207,3,69,"30/01 a 03/04","08h–12h (sábados)",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",1,345,3,115,"30/01 a 22/05","08h–12h (sábados)",0],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"04/02 a 18/02","08h–12h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",1,345,3,115,"12/02 a 04/03","08h–12h",0],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"15/02 a 24/02","13h–17h",0],
+    ["Tecnologia","Montador e Reparador de Computador",1,800,5,160,"16/02 a 16/04","13h–17h",0],
+    ["Tecnologia","Assistente de Tecnologias da Informação",1,990,5,198,"22/02 a 05/05","08h–12h",0],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"22/02 a 03/03","08h–12h · 13h–17h",0],
+    ["Tecnologia","Formação: Programação em Python",1,990,5,198,"22/02 a 19/04","13h–17h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",1,345,3,115,"01/03 a 19/03","13h–17h",0],
+    ["Comunicação","Edição de Vídeo para Redes Sociais",1,138,2,69,"08/03 a 29/03","13h–17h",0],
+    ["Tecnologia","Lógica de Programação (flex)",1,315,3,105,"08/03 a 29/03","08h–12h",1],
+    ["Tecnologia","Operador de Computador (flex)",1,990,5,198,"08/03 a 18/05","08h–12h",1],
+    ["Tecnologia","Business Intelligence com Power BI",1,297,3,99,"15/03 a 29/03","13h–17h",0],
+    ["Tecnologia","Lógica de Programação (flex)",1,315,3,105,"29/03 a 19/04","13h–17h",1],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"03/04 a 29/05","13h–17h",0],
+    ["Tecnologia","Excel Avançado",1,198,2,99,"05/04 a 19/04","08h–12h (sábados)",0],
+    ["Tecnologia","HTML e CSS: criação de websites",1,207,3,69,"05/04 a 16/04","08h–12h",0],
+    ["Comunicação","Técnicas de Produção e Edição de Vídeo",1,345,3,115,"05/04 a 27/04","13h–17h",0],
+    ["Tecnologia","Office 365 com Inteligência Artificial",1,158,2,79,"12/04 a 19/04","13h–17h",0],
+    ["Tecnologia","Estrutura de Dados em Python",1,207,3,69,"19/04 a 30/04","08h–12h",0],
+    ["Tecnologia","Estrutura de Dados em Python",1,207,3,69,"20/04 a 30/04","13h–17h",0],
+    ["Comunicação","Locução para Podcast",1,178,0,0,"25/01 a 01/02","08h–12h",0],
+    ["Comunicação","Criação de Posts e Vídeos para Stories",1,138,2,69,"20/04 a 27/04","13h–17h",0],
+    ["Artes","Fotografia Arte e Técnica",1,387,3,129,"25/01 a 17/02","13h–17h",0],
+    ["Artes","Fotografia Digital",1,158,2,79,"25/01 a 28/01","08h–12h",0],
+    ["Artes","Fotografia Digital",1,158,2,79,"30/01 a 20/02","08h–12h (sábados)",0],
+    ["Artes","Fotógrafo",1,1190,5,238,"16/02 a 27/04","08h–12h",0],
+    ["Artes","Fotografia Digital",1,158,2,79,"22/02 a 25/02","13h–17h",0],
+    ["Artes","Fotografia Digital",1,158,2,79,"27/02 a 20/03","08h–12h (sábados)",0],
+    ["Artes","Fotografia Digital",1,158,2,79,"03/04 a 24/04","08h–12h (sábados)",0],
+    ["Oficinas","Fotografia com Celulares",1,35,0,0,"17/04","sábados · 08h–12h",0],
 
-  // Texto digital digitado no hero
-  (function () {
-    const words = ['é tecnológico.', 'está em expansão.', 'começa aqui.'];
-    const el = document.getElementById('typed');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = words[1]; return; }
-    let wi = 0, ci = 0, deleting = false;
-    function tick() {
-      const word = words[wi];
-      el.textContent = word.slice(0, ci);
-      if (!deleting && ci < word.length) { ci++; return setTimeout(tick, 80); }
-      if (!deleting) { deleting = true; return setTimeout(tick, 1800); }
-      if (ci > 0) { ci--; return setTimeout(tick, 40); }
-      deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 300);
-    }
-    tick();
-  })();
+    ["Beleza","Automaquiagem",2,178,2,89,"01/02 a 04/02","13h–17h · 18h–22h",0],
+    ["Beleza","Cabeleireiro",2,1700,10,170,"01/02 a 17/05","08h–12h",1],
+    ["Beleza","Corte Masculino e Feminino",2,297,3,99,"01/02 a 17/02","13h–17h",0],
+    ["Beleza","Lash Lifting",2,158,2,79,"01/02 a 04/02","08h–12h",0],
+    ["Beleza","Técnicas de Escova Progressiva",2,255,3,85,"01/02 a 17/02","13h–17h",0],
+    ["Beleza","Barbeiro",2,990,5,198,"15/02 a 20/04","18h–22h",1],
+    ["Beleza","Lash Lifting",2,158,2,79,"15/02 a 18/02","13h–17h",0],
+    ["Beleza","Manicure e Pedicure",2,676,4,169,"22/02 a 20/04","13h–17h",1],
+    ["Beleza","Corte Masculino e Feminino",2,297,3,99,"08/03 a 19/03","13h–17h",0],
+    ["Beleza","Técnicas de Escova Progressiva",2,255,3,85,"a confirmar","13h–17h",0],
+    ["Beleza","Cabeleireiro",2,1700,10,170,"26/04 a 04/08","18h–22h",1],
+    ["Moda","Costureiro",2,995,5,199,"01/02 a 22/04","08h–12h · 13h–17h · 18h–22h",1],
+    ["Idiomas","Inglês Básico",2,700,4,175,"01/02 a 16/06","seg, qua e sex · 08h–11h · 14h–17h · 18h30–21h30",0],
+    ["Idiomas","Inglês Intermediário",2,756,4,189,"02/02 a 24/06","ter e qui · 08h–12h · 13h–17h · 18h–22h",0],
+    ["Idiomas","Inglês Avançado 1",2,756,4,189,"13/02 a 04/12","08h–12h (sábados)",0],
+    ["Idiomas","Inglês Avançado 2",2,756,4,189,"13/02 a 04/12","08h–12h (sábados)",0],
+    ["Idiomas","Inglês Básico (sábados)",2,700,4,175,"13/02 a 04/12","08h–12h (sábados)",0],
+    ["Idiomas","Inglês Intermediário (sábados)",2,756,4,189,"13/02 a 04/12","08h–12h (sábados)",0],
+    ["Gestão","Técnico em Administração",2,2988,12,249,"01/02 a 22/11","18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",2,70,0,0,"25/01 a 30/06","seg–sex · 08h–11h · 13h–18h",0],
+    ["Tecnologia","Informática Básica",2,456,4,114,"25/01 a 24/02","08h–12h · 13h–17h · 18h–22h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",2,345,3,115,"25/01 a 17/02","13h–17h",0],
+    ["Tecnologia","Business Intelligence com Power BI",2,297,3,99,"30/01 a 10/04","08h–12h (sábados)",0],
+    ["Tecnologia","Informática Básica",2,456,4,114,"30/01 a 26/06","08h–12h (sábados)",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",2,345,3,115,"30/01 a 22/05","08h–12h (sábados)",0],
+    ["Tecnologia","Business Intelligence com Power BI",2,297,3,99,"01/02 a 17/02","18h–22h",0],
+    ["Tecnologia","Informática Básica",2,456,4,114,"18/02 a 17/03","13h–17h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",2,345,3,115,"25/02 a 17/03","08h–12h · 13h–17h · 18h–22h",0],
+    ["Tecnologia","Informática Básica",2,456,4,114,"18/03 a 15/04","08h–12h · 13h–17h · 18h–22h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",2,345,3,115,"18/03 a 08/04","13h–17h",0],
+    ["Tecnologia","Informática Básica",2,456,4,114,"09/04 a 07/05","13h–17h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",2,345,3,115,"16/04 a 07/05","08h–12h · 13h–17h · 18h–22h",0],
 
-  // Carrossel 3D de cursos
-  (function () {
-    const stage = document.getElementById('stage');
-    CURSOS.forEach((c) => {
-      const d = document.createElement('article');
-      d.className = 'slide';
-      d.innerHTML = `<span class="pill">${c.cat}</span><h3>${c.nome}</h3><p>${c.desc}</p><div class="meta">Graduação tecnológica · Manaus</div>`;
-      stage.appendChild(d);
-    });
-    const slides = [...stage.children];
-    const N = slides.length;
-    let cur = 0, R = 0, timer;
-    function setRadius() { R = innerWidth < 700 ? 230 : 340; }
-    function layout() {
-      slides.forEach((s, i) => {
-        let d = ((i - cur) % N + N) % N;
-        if (d > N / 2) d -= N;
-        const a = d * 360 / N;
-        s.style.transform = `rotateY(${a}deg) translateZ(${R}px)`;
-        s.style.opacity = Math.cos(a * Math.PI / 180) > 0.2 ? 1 : 0.3;
-        s.style.zIndex = 10 - Math.abs(d);
-        s.classList.toggle('active', d === 0);
-      });
-    }
-    function go(step) { cur = (cur + step + N) % N; layout(); }
-    function start() { stop(); timer = setInterval(() => go(1), 3500); }
-    function stop() { clearInterval(timer); }
-    document.getElementById('next').addEventListener('click', () => { go(1); start(); });
-    document.getElementById('prev').addEventListener('click', () => { go(-1); start(); });
-    const car = document.getElementById('carousel');
-    car.addEventListener('mouseenter', stop);
-    car.addEventListener('mouseleave', start);
-    addEventListener('resize', () => { setRadius(); layout(); });
-    setRadius(); layout(); start();
-  })();
+    ["Gastronomia","Boas Práticas para Serviços de Alimentação",3,158,2,79,"25/01 a 29/01","13h–17h",0],
+    ["Gastronomia","Doces e Salgados para Lanchonete",3,267,3,89,"25/01 a 29/01","13h–17h",0],
+    ["Gastronomia","Bares e Restaurantes: Gestão Operacional",3,237,3,79,"02/02 a 20/02","18h–21h",0],
+    ["Gastronomia","Cozinheiro",3,2290,10,229,"11/01 a 14/07","08h–12h",0],
+    ["Gastronomia","Confeiteiro",3,1700,10,170,"18/01 a 27/04","08h–12h",0],
+    ["Gastronomia","Bolos Decorados para Páscoa",3,345,3,115,"25/01 a 29/01","13h–17h",0],
+    ["Gastronomia","Bombons e Ovos de Páscoa",3,198,2,99,"01/02 a 05/02","13h–17h",0],
+    ["Gastronomia","Confeitaria Temática: Páscoa",3,180,2,90,"16/02 a 22/02","13h–17h",0],
+    ["Gastronomia","Confeiteiro",3,1700,10,170,"16/02 a 04/06","13h–17h",0],
+    ["Gastronomia","Bolos Decorados para Páscoa",3,345,3,115,"23/02 a 01/03","13h–17h",0],
+    ["Gastronomia","Cozinheiro",3,2290,10,229,"01/03 a 30/08","08h–12h",0],
+    ["Gastronomia","Bombons e Ovos de Páscoa",3,198,2,99,"02/03 a 08/03","13h–17h",0],
+    ["Gastronomia","Confeitaria Temática: Páscoa",3,180,2,90,"16/03 a 22/03","13h–17h",0],
+    ["Gastronomia","Aproveitamento Integral dos Alimentos",3,158,2,79,"23/03 a 30/03","13h–17h",0],
+    ["Gastronomia","Cozinha Amazônica",3,420,4,105,"05/04 a 19/04","13h–17h",0],
+    ["Gastronomia","Salgadeiro",3,1150,5,230,"05/04 a 02/06","13h–17h",0],
+    ["Gastronomia","Confeiteiro",3,1700,10,170,"19/04 a 05/08","08h–12h",0],
+    ["Oficinas","Oficina: Pão de Mel",3,65,0,0,"08/01","terça · 13h–17h",0],
+    ["Gastronomia","Sommelier: Vinhos",4,925,5,185,"02/03 a 23/04","seg a sex · 18h–22h",0],
 
-  // Formulário: unidade e curso relacionados
-  (function () {
-    const selU = document.getElementById('selUnidade');
-    const selC = document.getElementById('selCurso');
-    selU.innerHTML = '<option value="">Selecione a unidade</option>' + Object.keys(UNIDADES).map((u) => `<option>${u}</option>`).join('');
-    selU.addEventListener('change', () => {
-      const lista = UNIDADES[selU.value] || [];
-      selC.disabled = !selU.value;
-      selC.innerHTML = !selU.value
-        ? '<option value="">Selecione uma unidade primeiro</option>'
-        : '<option value="">Selecione o curso</option>' + lista.map((c) => `<option>${c}</option>`).join('');
-    });
-  })();
+    ["Beleza","Técnicas de Colorimetria: Morena Iluminada",5,297,3,99,"04/01 a 15/01","18h–22h",0],
+    ["Beleza","Automaquiagem",5,158,2,79,"01/02 a 04/02","08h–12h",0],
+    ["Tecnologia","Recursos Avançados de Word e Excel",5,315,3,105,"15/01 a 05/02","13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",5,70,0,0,"25/01 a 30/06","seg–sex · 18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",5,70,0,0,"25/01 a 30/06","seg–sáb · 18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",5,70,0,0,"25/01 a 30/06","seg–sáb · 18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",5,70,0,0,"25/01 a 30/06","seg–sáb · 18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",5,70,0,0,"25/01 a 30/06","seg–sáb · 18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",5,70,0,0,"25/01 a 30/06","seg–sáb · 18h–22h",0],
+    ["Tecnologia","Business Intelligence com Power BI",5,297,3,99,"15/02 a 26/02","13h–17h",0],
+    ["Oficinas","Oficina: Penteados para o Carnaval",5,65,0,0,"02/02","segunda a sexta · 18h–22h",0],
 
-  // Revelar ao rolar e contadores
-  (function () {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        io.unobserve(e.target);
-      });
-    }, { threshold: .15 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    function countUp(el) {
-      const target = +el.dataset.count, dur = 1400, t0 = performance.now();
-      (function step(t) {
-        const p = Math.min((t - t0) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
-    }
-  })();
+    ["Beleza","Design de Sobrancelhas com Henna",6,158,2,79,"06/04 a 09/04","13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",6,70,0,0,"25/01 a 30/06","seg–sex · 08h–12h · 13h–20h",0],
+    ["Oficinas","Oficina: Decoração de Cestas para Páscoa",6,65,0,0,"13/03","sábados · 08h–12h",0],
+    ["Oficinas","Oficina: Preparação de Sushis",6,95,0,0,"10/04","sábados · 08h–12h",0],
 
-  // Formulário: envia para o Formspree
-  const ENDPOINT = 'https://formspree.io/f/xqpqbwro';
-  document.getElementById('lead').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const btn = form.querySelector('button');
-    if (ENDPOINT.includes('SEU_ID_AQUI')) { btn.textContent = 'Configure o endpoint do formulário'; return; }
-    btn.disabled = true; btn.textContent = 'Enviando...';
-    try {
-      const res = await fetch(ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error('falha no envio');
-      form.reset();
-      document.getElementById('selCurso').disabled = true;
-      btn.textContent = 'Recebido! Em breve entraremos em contato ✓';
-    } catch (err) {
-      btn.textContent = 'Erro ao enviar. Tente novamente';
-    } finally {
-      btn.disabled = false;
+    ["Beleza","Design de Sobrancelhas com Henna",7,146,2,73,"01/02 a 05/02","18h–22h",0],
+    ["Idiomas","Inglês Avançado 1",7,756,4,189,"01/02 a 01/06","seg a sex · 20h–22h",0],
+    ["Idiomas","Inglês Básico",7,675,4,168.75,"01/02 a 01/06","seg a sex · 15h–17h",0],
+    ["Idiomas","Inglês Básico",7,675,4,168.75,"01/02 a 01/06","seg a sex · 18h–20h",0],
+    ["Idiomas","Inglês Intermediário",7,756,4,189,"01/02 a 01/06","seg a sex · 13h–15h",0],
+    ["Graduação","Curso Superior em Estética e Cosmética",7,9240,24,385,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Graduação","Curso Superior em Gestão Portuária",7,14250,30,475,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Graduação","Curso Superior em Logística",7,9480,24,395,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Gastronomia","Auxiliar de Cozinha",7,1290,10,129,"01/03 a 26/05","seg a sex · 18h–22h",0],
+    ["Oficinas","Canva para Educação: criando materiais didáticos digitais",7,65,0,0,"03/02","quartas · 18h–22h",0],
+    ["Oficinas","Oficina: Produção de Ovos de Páscoa",7,95,0,0,"05/03","sextas · 08h–12h",0],
+
+    ["Beleza","Extensão de Cílios: Tufinhos",8,158,2,79,"01/02 a 05/02","08h–12h",0],
+    ["Gestão","Gerência de Loja",8,158,2,79,"02/03 a 18/03","ter e qui · 19h–22h",0],
+    ["Gestão","Gerência de Loja",8,158,2,79,"02/04 a 20/04","ter e qui · 19h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",8,70,0,0,"01/02 a 30/06","seg–sex · 13h–15h · 15h–17h",0],
+    ["Saúde","Pedras Quentes e Pindas",8,178,2,89,"07/03 a 02/05","sábados · 08h–12h",0],
+
+    ["Beleza","Cabeleireiro",9,1700,10,170,"01/02 a 17/05","seg a sex · 13h–17h",1],
+    ["Beleza","Maquiagem para Festas",9,255,3,85,"01/03 a 12/03","08h–12h",0],
+    ["Beleza","Design de Sobrancelhas com Henna",9,158,2,79,"22/03 a 26/03","08h–12h",0],
+    ["Tecnologia","Escola Interativa Senac: Digitação",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",9,70,0,0,"01/02 a 30/06","08h–12h · 13h–17h",0],
+    ["Graduação","Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas",9,12600,24,525,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Graduação","Curso Superior em Estética e Cosmética",9,9240,24,385,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Graduação","Curso Superior em Mídias Sociais e Digitais",9,11640,24,485,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Graduação","Curso Superior em Processos Gerenciais",9,9504,24,396,"01/03 a 15/12","seg a sex · 18h–22h",0],
+    ["Tecnologia","Design Gráfico com Canva: do básico ao avançado",9,178,2,89,"01/03 a 05/03","19h–22h",0],
+    ["Saúde","Atualização no Tratamento de Feridas e Curativos",9,210,3,70,"01/03 a 16/03","19h–22h",0],
+    ["Saúde","Imobilização Ortopédica",9,476,4,119,"01/03 a 24/03","13h–17h",0],
+    ["Oficinas","Oficina: Penteados para o Carnaval",9,65,0,0,"01/02","segundas · 08h–12h",0],
+    ["Oficinas","Oficina: Canva para Educação: criando materiais didáticos digitais",9,65,0,0,"22/02 a 23/02","18h–22h",0],
+    ["Oficinas","Oficina: Produção de Ovos de Páscoa",9,95,0,0,"22/03","segundas · 08h–12h",0],
+
+    ["Beleza","Unhas de Gel",10,225,3,75,"29/03 a 06/04","seg a sex · 14h–17h",0],
+    ["Beleza","Atualização para Manicures: banho e esmaltação em gel",10,130,2,65,"05/04 a 06/04","18h–22h",0],
+    ["Tecnologia","Escola Interativa Senac: Excel",10,70,0,0,"22/02 a 30/06","seg a sex · 08h–12h",0],
+    ["Tecnologia","Escola Interativa Senac: Internet",10,70,0,0,"22/02 a 30/06","seg a sex · 08h–12h",0],
+    ["Tecnologia","Escola Interativa Senac: PowerPoint",10,70,0,0,"22/02 a 30/06","seg a sex · 08h–12h",0],
+    ["Tecnologia","Escola Interativa Senac: Windows",10,70,0,0,"22/02 a 30/06","seg a sex · 08h–12h",0],
+    ["Tecnologia","Escola Interativa Senac: Word",10,70,0,0,"22/02 a 30/06","seg a sex · 08h–12h",0],
+    ["Tecnologia","Informática Básica",10,420,4,105,"18/03 a 22/04","seg a sex · 08h–12h",0],
+    ["Tecnologia","Informática Básica",10,420,4,105,"12/04 a 20/05","seg a sex · 19h–22h",0],
+    ["Infraestrutura","Montagem de Móveis e Artefatos",10,225,3,75,"05/04 a 26/04","seg a sex · 19h–22h",0],
+    ["Oficinas","Oficina: Produção de Ovos de Páscoa",10,95,0,0,"19/03","sextas · 18h–22h",0]
+  ];
+
+  const ORDEM_AREAS = ["Beleza","Moda","Idiomas","Tecnologia","Gestão","Gastronomia","Saúde","Artes","Comunicação","Infraestrutura","Oficinas"];
+  const OFERTAS = ROWS.map(r => ({ area: r[0], curso: r[1], u: r[2], p: r[3], q: r[4], v: r[5], per: r[6], hor: r[7], flex: !!r[8] }));
+  const CURSOS = new Map();
+  OFERTAS.forEach(o => {
+    const k = o.area + "|" + o.curso;
+    if (!CURSOS.has(k)) CURSOS.set(k, { area: o.area, nome: o.curso, ofertas: [] });
+    CURSOS.get(k).ofertas.push(o);
+  });
+  const LISTA = [...CURSOS.values()];
+  const AREAS = ORDEM_AREAS.filter(a => OFERTAS.some(o => o.area === a));
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let unidade = -1; // -1: nenhuma unidade escolhida; a lista mostra todos os cursos
+
+  const grade = document.getElementById("grade");
+  const vazio = document.getElementById("vazio");
+  const custosSec = document.getElementById("custos");
+  const unidadesGrid = document.getElementById("unidadesGrid");
+  const abertas = new Set();
+
+  function turmasHTML(ofertas) {
+    const nota = ofertas.some(o => o.flex) ? '<li class="nota">Algumas turmas têm horário flexível.</li>' : "";
+    return nota + ofertas.map(o => {
+      const parc = o.q ? ` ou ${o.q}x de ${brl(o.v)}` : "";
+      return `<li><strong>${esc(UNITS[o.u].n)}</strong> · ${esc(UNITS[o.u].c)}<br>${esc(o.per)} · ${esc(o.hor)}<br>${brl(o.p)} à vista${parc}</li>`;
+    }).join("");
+  }
+
+  function cursoHTML(c, ofertas) {
+    const min = Math.min(...ofertas.map(o => o.p));
+    const unidades = new Set(ofertas.map(o => o.u)).size;
+    const info = `${ofertas.length} ${ofertas.length === 1 ? "turma" : "turmas"} · ${unidades} ${unidades === 1 ? "unidade" : "unidades"}`;
+    return `<li class="row"><details>
+      <summary><span class="rname">${esc(c.nome)}<small>${info}</small></span><span class="rprice">a partir de ${brl(min)}</span></summary>
+      <ul class="turmas">${turmasHTML(ofertas)}</ul>
+    </details></li>`;
+  }
+
+  function areaHTML(a, itens) {
+    const n = itens.length;
+    const aberta = abertas.has(a) ? " open" : "";
+    return `<details class="area" data-area="${esc(a)}"${aberta}>
+      <summary><span class="aname">${esc(a)}</span><span class="abadge">${n} ${n === 1 ? "curso" : "cursos"}</span></summary>
+      <ul class="rows">${itens.map(x => cursoHTML(x.c, x.ofertas)).join("")}</ul>
+    </details>`;
+  }
+
+  function render() {
+    const lista = LISTA
+      .map(c => ({ c, ofertas: c.ofertas.filter(o => unidade < 0 || o.u === unidade) }))
+      .filter(x => x.ofertas.length);
+    const grupos = AREAS
+      .map(a => [a, lista.filter(x => x.c.area === a)])
+      .filter(([, itens]) => itens.length);
+    grade.innerHTML = grupos.map(([a, itens]) => areaHTML(a, itens)).join("");
+    vazio.style.display = lista.length ? "none" : "block";
+    desenhaCustos();
+    desenhaUnidades();
+  }
+
+  // Lembra quais áreas o visitante abriu (toggle não sobe na árvore, por isso captura)
+  grade.addEventListener("toggle", e => {
+    const d = e.target;
+    if (!d.classList || !d.classList.contains("area")) return;
+    if (d.open) abertas.add(d.dataset.area); else abertas.delete(d.dataset.area);
+  }, true);
+
+  // Custos da unidade escolhida: quatro números que entram um por vez, na mesma rolagem lateral da proposta
+  function desenhaCustos() {
+    if (unidade < 0) { custosSec.innerHTML = ""; return; }
+    const ofs = OFERTAS.filter(o => o.u === unidade);
+    const nCursos = new Set(ofs.map(o => o.area + "|" + o.curso)).size;
+    const minAV = Math.min(...ofs.map(o => o.p));
+    const comParc = ofs.filter(o => o.q);
+    const maxQ = comParc.length ? Math.max(...comParc.map(o => o.q)) : 0;
+    const quarto = maxQ
+      ? `<b class="cnt" data-to="${maxQ}" data-pre="até " data-suf="x">até ${maxQ}x</b><h3>parcelamento no cartão</h3><p>Em cada turma aparece o valor mensal.</p>`
+      : `<b class="val">à vista</b><h3>sem parcelamento</h3><p>Nesta unidade, o pagamento é à vista.</p>`;
+    custosSec.innerHTML = `
+      <div class="wrap">
+        <div class="custos-head">
+          <p class="painel-k">Custos nesta unidade</p>
+          <h3>${esc(UNITS[unidade].n)}</h3>
+        </div>
+      </div>
+      <div class="hz custos">
+        <div class="hzs">
+          <div class="hzt">
+            <div class="np n1"><div class="in"><b class="cnt" data-to="${nCursos}">${nCursos}</b><h3>cursos diferentes</h3><p>Cada curso tem a sua área logo abaixo.</p></div></div>
+            <div class="np n2"><div class="in"><b class="cnt" data-to="${ofs.length}">${ofs.length}</b><h3>turmas abertas</h3><p>Datas, horários e valores de cada turma.</p></div></div>
+            <div class="np n3"><div class="in"><b class="val">${brl(minAV)}</b><h3>menor valor à vista</h3><p>É o preço da turma mais barata à vista.</p></div></div>
+            <div class="np n4"><div class="in">${quarto}</div></div>
+          </div>
+          <div class="hzp"><i></i></div>
+        </div>
+      </div>`;
+    agendaNumeros();
+  }
+
+  // Unidades: botões pequenos, agrupados em Manaus e interior. Clicar de novo na escolhida desmarca.
+  function desenhaUnidades() {
+    const turmas = i => OFERTAS.filter(o => o.u === i).length;
+    const botao = i => {
+      const t = turmas(i);
+      return `<button type="button" class="uni" data-unidade="${i}" aria-pressed="${unidade === i}"><span>${esc(UNITS[i].n)}</span><small>${t} ${t === 1 ? "turma" : "turmas"}</small></button>`;
+    };
+    const idx = UNITS.map((u, i) => i);
+    const manaus = idx.filter(i => UNITS[i].c === "Manaus");
+    const interior = idx.filter(i => UNITS[i].c !== "Manaus");
+    unidadesGrid.innerHTML =
+      `<p class="grupo">Em Manaus</p>` + manaus.map(botao).join("") +
+      `<p class="grupo">No interior</p>` + interior.map(botao).join("");
+  }
+  unidadesGrid.addEventListener("click", e => {
+    const b = e.target.closest("button[data-unidade]");
+    if (!b) return;
+    const i = +b.dataset.unidade;
+    unidade = unidade === i ? -1 : i;
+    render();
+    if (unidade >= 0 && custosSec.getBoundingClientRect().top > 120) {
+      custosSec.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
     }
   });
+
+  // Números em rolagem lateral: a seção fica presa na tela e cada número entra na sua vez
+  const contados = new WeakSet();
+  function conta(el) {
+    const to = +el.dataset.to, pre = el.dataset.pre || "", suf = el.dataset.suf || "";
+    if (reduz) { el.textContent = pre + to + suf; return; }
+    const t0 = performance.now(), d = 1200;
+    const f = t => {
+      const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(to * e) + suf;
+      if (k < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  }
+  function atualizaHz(hz) {
+    const hzt = hz.querySelector(".hzt"), barra = hz.querySelector(".hzp i");
+    if (!hzt) return;
+    const nps = [...hzt.children];
+    const r = hz.getBoundingClientRect(), hzs = hz.querySelector(".hzs");
+    const topo = parseFloat(getComputedStyle(hzs).top) || 0, dist = r.height - hzs.offsetHeight;
+    const p = dist > 0 ? Math.min(1, Math.max(0, (topo - r.top) / dist)) : 0;
+    const x = p * (nps.length - 1);
+    hzt.style.transform = `translateX(${-x * hzt.clientWidth}px)`;
+    if (barra) barra.style.width = (p * 100) + "%";
+    hz.querySelectorAll("[data-hzlist] > *").forEach((li, j) => li.classList.toggle("on", j === Math.round(x)));
+    // Cada número entra do lado conforme a rolagem: ímpares vêm da direita, pares da esquerda
+    nps.forEach((n, j) => {
+      const f = Math.max(0, Math.min(1, 1 - Math.abs(j - x)));
+      const lado = j % 2 === 0 ? 1 : -1;
+      const big = n.querySelector("b");
+      if (big) { big.style.transform = `translateX(${(1 - f) * 140 * lado}px)`; big.style.opacity = (0.2 + 0.8 * f).toFixed(3); }
+      n.querySelectorAll("h3, p").forEach(el => { el.style.opacity = f.toFixed(3); el.style.transform = `translateY(${((1 - f) * 20).toFixed(1)}px)`; });
+      n.classList.toggle("on", f > 0.5);
+      const cn = n.querySelector(".cnt");
+      if (cn && f > 0.5 && !contados.has(cn)) { contados.add(cn); conta(cn); }
+    });
+  }
+  let pendente = false;
+  function agendaNumeros() {
+    if (reduz || pendente) return;
+    pendente = true;
+    requestAnimationFrame(() => { pendente = false; document.querySelectorAll(".hz").forEach(atualizaHz); });
+  }
+  addEventListener("scroll", agendaNumeros, { passive: true });
+  addEventListener("resize", agendaNumeros);
+
+  // Letreiro cruzado na foto: as duas faixas andam em sentidos opostos o tempo todo e também com a rolagem
+  const POSTER = ["Programação de cursos 2027"];
+  const trilhas = [...document.querySelectorAll(".poster .tr")];
+  const lista1 = "<ul>" + POSTER.map(x => `<li>${x}</li>`).join("") + "</ul>";
+  trilhas.forEach(t => {
+    t.innerHTML = lista1 + lista1.replace("<ul>", '<ul aria-hidden="true">') + lista1.replace("<ul>", '<ul aria-hidden="true">');
+  });
+  let larguras = [];
+  function mediFaixas() { larguras = trilhas.map(t => t.scrollWidth / 3); }
+  mediFaixas();
+  if (document.fonts) document.fonts.ready.then(mediFaixas);
+  addEventListener("resize", mediFaixas);
+  function faixas() {
+    trilhas.forEach((t, i) => {
+      const v = +t.dataset.v, w = larguras[i] || 1;
+      const off = ((performance.now() * 0.05 * v + scrollY * 0.6 * v) % w + w) % w;
+      t.style.transform = `translateX(${-off}px)`;
+    });
+  }
+  function anda() { faixas(); requestAnimationFrame(anda); }
+  if (!reduz) anda();
+
+  // Matrícula: botão do WhatsApp de atendimento. Enquanto o número não estiver definido, o botão fica oculto.
+  const WHATSAPP = "558000928888"; // atendimento 0800 092 8888, no mesmo formato do link oficial do site (DDI 55 e sem o zero do 0800)
+  const zap = document.getElementById("zap");
+  const zapCta = document.getElementById("zapCta");
+  if (WHATSAPP) {
+    const link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Quero saber sobre a matrícula na programação 2027 do Senac Amazonas.");
+    zap.href = link;
+    zapCta.href = link;
+  } else {
+    zap.style.display = "none";
+    zapCta.style.display = "none";
+  }
+
+  render();
+  agendaNumeros();
 </script>
-</body>
-</html>
